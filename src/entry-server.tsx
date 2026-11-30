@@ -4,7 +4,11 @@ import { AppProvider } from '@/app/provider';
 import { routes } from '@/app/router';
 import { content } from '@/features/cv/data';
 import { LANG_PATH, LANGS, type Lang } from '@/features/cv/i18n';
-import { buildLangLinks, buildPersonJsonLd } from '@/features/cv/seo';
+import {
+  buildLangLinks,
+  buildOpenGraphTags,
+  buildPersonJsonLd,
+} from '@/features/cv/seo';
 
 const render = (lang: Lang) => {
   const path = LANG_PATH[lang];
@@ -23,6 +27,7 @@ const render = (lang: Lang) => {
   );
   const head = [
     buildLangLinks(lang),
+    buildOpenGraphTags(lang),
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ');
 
